@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 마음 한 줄</title>
+<meta name="claude:search" content="QR 코드로 열어 보는 새해 감성 멘트 페이지입니다. 열 때마다 따뜻한 새해 인사와 힐링 문장 50개 중 하나가 무작위로 나타나고, 버튼으로 다른 문장을 다시 뽑을 수 있습니다. 새벽 해돋이 그림 위에 편지 카드처럼 보이는 새해 운세 뽑기, 오늘의 한 줄 같은 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 조용한 새해 아침 인사
+   IDEA: 새벽 해돋이 앞에서 펼쳐 보는 작은 편지 한 장
+   PICTURE: 수평선 위로 떠오르는 해와 물결, 그 위에 놓인 카드
+   COLOUR/TYPE: 새벽 남보라→복숭아빛 하늘, 해 #ffb36b, 카드는 따뜻한 흰색 / Gowun Batang + Gowun Dodum
+   LAYOUT: 한 화면, 위는 하늘 그림, 가운데 카드, 아래 버튼 */
+:root{color-scheme:light dark;--sky1:light-dark(#3b3f78,#14163a);--sky2:light-dark(#e7889a,#6b3a63);--sky3:light-dark(#ffd3a5,#c27a62);--sun:#ffb36b;--card:light-dark(#fffaf3,#26223a);--ink:light-dark(#2b2540,#f6eee4);--soft:light-dark(#7a6f8c,#bfb3cf);--acc:light-dark(#d4566e,#ff9aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.7 "Gowun Dodum",system-ui,sans-serif;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--sky3) 72%,var(--sky3) 100%);overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scene{position:relative;width:100%;height:clamp(200px,36vh,320px);flex:none}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sunrise{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+.year{position:absolute;top:22px;left:0;right:0;text-align:center;color:#fff;font:700 15px/1 "Gowun Batang",serif;letter-spacing:.02em;opacity:.9}
+</style>
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1c9" stop-opacity=".9"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a48f"/><stop offset="1" stop-color="#7c5a8e"/></linearGradient>
+    </defs>
+    <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="90" cy="20" r="1"/><circle cx="330" cy="30" r="1.3"/><circle cx="370" cy="70" r="1"/><circle cx="260" cy="16" r="1"/><circle cx="150" cy="60" r=".9"/></g>
+    <g class="sunrise">
+      <circle cx="200" cy="220" r="120" fill="url(#glow)"/>
+      <circle cx="200" cy="222" r="46" fill="#ffb36b"/>
+      <circle cx="200" cy="222" r="46" fill="none" stroke="#fff3d6" stroke-width="2" opacity=".6"/>
+    </g>
+    <rect x="0" y="222" width="400" height="80" fill="url(#sea)"/>
+    <g stroke="#ffe3c4" stroke-linecap="round" opacity=".75">
+      <line x1="160" y1="234" x2="240" y2="234" stroke-width="3"/>
+      <line x1="172" y1="246" x2="228" y2="246" stroke-width="2.5"/>
+      <line x1="184" y1="258" x2="216" y2="258" stroke-width="2"/>
+      <line x1="40" y1="250" x2="90" y2="250" stroke-width="1.5" opacity=".5"/>
+      <line x1="300" y1="262" x2="360" y2="262" stroke-width="1.5" opacity=".5"/>
+    </g>
+  </svg>
+  <div class="year">2027 · 새해 마음 한 줄</div>
+</div>
+
+<style>
+main{width:min(92vw,460px);margin-top:-56px;position:relative;z-index:1;padding-bottom:40px}
+.card{background:var(--card);border-radius:18px;padding:34px 28px 26px;box-shadow:0 18px 50px rgba(40,20,60,.28);text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.no{font-size:13px;color:var(--soft);margin:0 0 14px}
+.msg{font:400 clamp(20px,5.4vw,25px)/1.6 "Gowun Batang",serif;margin:0;text-wrap:balance;word-break:keep-all;transition:opacity .35s,transform .35s}
+.msg.fade{opacity:0;transform:translateY(8px)}
+.sign{margin:22px 0 0;color:var(--acc);font-size:15px}
+.btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{flex:1 1 140px;min-height:48px;border-radius:999px;font:16px "Gowun Dodum",sans-serif;cursor:pointer;border:0}
+.again{background:var(--acc);color:#fff}
+.copy{background:rgba(255,255,255,.85);color:#3b2f4a}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tip{color:#fff;opacity:.9;text-align:center;font-size:14px;margin:16px 0 0;min-height:1.4em}
+</style>
+<main>
+  <section class="card" aria-live="polite">
+    <p class="no" id="no">오늘 당신에게 온 한 줄</p>
+    <p class="msg" id="msg">새해의 첫 마음을 펼치는 중이에요…</p>
+    <p class="sign">새해 복 많이 받으세요</p>
+  </section>
+  <div class="btns">
+    <button class="again" id="again" type="button">다른 한 줄 받기</button>
+    <button class="copy" id="copy" type="button">문장 복사하기</button>
+  </div>
+  <p class="tip" id="tip"></p>
+</main>
+
+<script>
+{
+const M=[
+"올해는 조금 느려도 괜찮아요. 당신의 속도가 정답이에요.",
+"지난 한 해를 버텨낸 당신, 그것만으로도 충분히 대단해요.",
+"새해에는 애쓰는 날보다 웃는 날이 더 많기를.",
+"작은 행복을 알아보는 눈이 올해 당신에게 머물기를 바라요.",
+"오늘의 나에게 다정하게. 그게 한 해를 바꾸는 시작이에요.",
+"새로운 달력의 첫 장처럼, 마음에도 여백을 남겨두세요.",
+"올해 당신의 하루하루가 따뜻한 밥 한 끼처럼 든든하길.",
+"걱정은 반으로, 웃음은 두 배로. 새해 약속이에요.",
+"잘하고 있어요. 생각보다 훨씬 더요.",
+"올해는 당신이 당신 편이 되어주는 해가 되길 바라요.",
+"쉬어가는 것도 앞으로 가는 방법이에요.",
+"해가 매일 떠오르듯, 다시 시작할 기회도 매일 와요.",
+"당신이 건넨 친절이 올해 몇 배로 돌아오기를.",
+"새해엔 마음 편한 사람들과 오래 웃을 일이 많기를.",
+"완벽하지 않아도 괜찮아요. 충분히 좋은 한 해면 돼요.",
+"올해 당신의 바람이 조용히, 그러나 꼭 이루어지기를.",
+"지친 날엔 따뜻한 차 한 잔과 이 문장을 떠올려 주세요. 수고했어요.",
+"당신이 있어서 누군가의 하루가 더 환해졌다는 걸 잊지 마세요.",
+"새해에는 '괜찮아'라는 말을 스스로에게 더 자주 해주세요.",
+"작은 걸음도 열두 달이 모이면 먼 길이 돼요.",
+"올해의 당신은 작년의 당신보다 한 뼘 더 단단할 거예요.",
+"좋은 일은 생각보다 가까이, 생각보다 자주 찾아올 거예요.",
+"새해 첫 바람처럼 상쾌한 소식들이 가득하길.",
+"마음이 무거운 날엔 내려놓아도 돼요. 다시 들 힘은 금방 생겨요.",
+"올해도 당신의 웃음소리가 많이 들리는 한 해가 되길.",
+"누군가와 비교하지 말고, 어제의 나와만 비교해요.",
+"당신이 꿈꾸는 그 일, 올해가 시작하기 딱 좋은 때예요.",
+"새해에는 하고 싶은 일을 '언젠가'가 아니라 '오늘' 해봐요.",
+"건강이 최고의 복이에요. 올해는 몸도 마음도 튼튼하게.",
+"기다리던 봄이 오듯, 기다리던 좋은 날도 꼭 와요.",
+"당신의 노력은 보이지 않는 곳에서 이미 꽃을 피우고 있어요.",
+"올해는 나를 위한 시간을 꼭 챙겨주세요. 그럴 자격 충분해요.",
+"서툴러도 진심이면 전해져요. 올해도 진심으로 살아요.",
+"새해의 해처럼, 당신도 매일 조금씩 빛나고 있어요.",
+"고마운 사람에게 고맙다고, 보고 싶은 사람에게 보고 싶다고 말하는 한 해가 되길.",
+"올해 당신의 주머니엔 복이, 마음엔 여유가 가득하길.",
+"넘어져도 괜찮아요. 일어나는 법을 당신은 이미 알고 있으니까요.",
+"작년의 아쉬움은 바람에 날려 보내고, 올해의 설렘만 챙겨요.",
+"하루 한 번, 하늘을 올려다보는 여유가 있는 한 해이길.",
+"당신이 웃으면 주변도 함께 웃어요. 올해 많이 웃어주세요.",
+"새해엔 좋아하는 것들을 더 자주, 더 많이 곁에 두세요.",
+"조급해하지 않아도 돼요. 꽃은 저마다 피는 계절이 달라요.",
+"올해의 끝에서 '참 좋은 한 해였다'고 말할 수 있기를.",
+"당신의 평범한 하루가 누군가에겐 큰 위로가 되고 있어요.",
+"새해에는 마음 다치는 일보다 마음 채워지는 일이 많기를.",
+"오늘도 무사히, 내일도 무사히. 그렇게 365일 평안하길.",
+"따뜻한 말 한마디가 필요한 날, 이 페이지를 다시 열어주세요.",
+"새해 복은 나누면 커진대요. 옆 사람에게도 한 줄 전해주세요.",
+"당신의 2027년이 당신다운 색으로 예쁘게 채워지길.",
+"새해에도 당신을 응원하는 사람이 여기 있다는 걸 기억해요."
+];
+const msg=document.getElementById('msg'),no=document.getElementById('no'),tip=document.getElementById('tip');
+let cur=-1,bag=[];
+function pick(){
+  if(!bag.length){bag=M.map((_,i)=>i).sort(()=>Math.random()-.5);if(bag[bag.length-1]===cur)bag.unshift(bag.pop());}
+  return bag.pop();
+}
+function show(first){
+  cur=pick();
+  msg.classList.add('fade');
+  setTimeout(()=>{msg.textContent=M[cur];no.textContent='오늘 당신에게 온 한 줄 · '+(cur+1)+' / '+M.length;msg.classList.remove('fade');},first?150:350);
+  tip.textContent='';
+}
+document.getElementById('again').addEventListener('click',()=>show(false));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(M[cur]+' — 새해 복 많이 받으세요');tip.textContent='복사했어요. 소중한 분께 전해보세요.';}
+  catch(e){tip.textContent='복사가 안 되면 문장을 길게 눌러 복사해 주세요.';}
+});
+show(true);
+}
+</script>
+</body>
+</html>
